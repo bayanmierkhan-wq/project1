@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial,sans-serif;
+        }
+        body{
+            background-color: rgb(248, 248, 242);
+            color: black;
+        }
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgb(0, 0, 0,0.1);
+            position: sticky;
+        }
+        .logo{
+            font-weight: bold;
+            font-size: 25px;
+        }
+        #nav{
+            display: flex;
+            gap: 30px;
+            font-weight: 540;
+        }
+        #nav a{
+            color: black;
+            cursor: pointer;
+        }
+        #nav a:hover{
+            color: rgb(77, 76, 76);
+        }
+        .header-right{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        #search{
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid gray;
+        }
+        #darkBtn,
+        #cart-btn,
+        #burger{
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: black;
+            border: none;
+            font-size: 17px;
+            color: white;
+        }
+        #cart-btn{
+            position: relative;
+        }
+        #count{
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: red;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 13px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #burger{
+            display: none;
+        }
+        .hero{
+            text-align: center;
+            padding: 70px 20px;
+        }
+        .hero h1{
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+        .products{
+            display: flex;
+            width: 100%;
+            gap: 30px;
+            padding: 40px;
+        }
+        .card{
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgb(0, 0, 0,0.1);
+            transition: 0.3s;
+        }
+        .card:hover{
+            transform: scale(0.99);
+        }
+        .card img{
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card h2,
+        .card p{
+            padding: 10px 15px;
+        }
+        .addBtn{
+            width: 380px;
+            margin: 15px;
+            padding: 13px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+
+        }
+        .dark{
+    background: #121212;
+    color: white;
+}
+
+.dark header,
+.dark .card{
+    background: #1f1f1f;
+}
+
+.dark nav a{
+    color: white;
+}
+
+.dark #search{
+    background: #333;
+    color: white;
+    border: none;
+}
+
+@media(max-width:768px){
+
+    nav{
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        transition: 0.3s;
+    }
+
+    nav.active{
+        left: 0;
+    }
+
+    #burger{
+        display: block;
+    }
+
+    .dark nav{
+        background: #1f1f1f;
+    }
+
+    header{
+        padding: 20px;
+    }
+
+    #search{
+        width: 120px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">PANDORA</div>
+
+        <div id="nav">
+            <a>Home</a>
+            <a>Products</a>
+            <a>About</a>
+            <a>Contact</a>
+        </div>
+        <div class="header-right">
+            <input type="text" id="search" placeholder="Search...">
+
+            <button id="darkBtn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="cart-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="count">0</span>
+            </button>
+            <button id="burger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>PANDORA</h1>
+    </section>
+    <section class="products">
+        <div class="card" data-name="jewellery1">
+            <img src="https://i.pinimg.com/1200x/ef/0a/91/ef0a9133fc9d1a05101270ce6ba41b08.jpg">
+            <h2>Gold-plated Pandora bracelet</h2>
+            <p>$90–$225</p>
+
+            <button class="addBtn">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="card" data-name="jewellery2">
+            <img src="https://i.pinimg.com/1200x/e0/e9/9a/e0e99ae2661d804622a3250e3f471c6b.jpg">
+            <h2>Disney Tangled Sundrop Flower Glow-in-the-dark Charm</h2>
+            <p>$148.00</p>
+
+            <button class="addBtn">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="card" data-name="jewellery3">
+            <img src="https://i.pinimg.com/736x/3e/9e/9c/3e9e9cb4e7a742534e9ea0e39986816a.jpg">
+            <h2>Butterfly Openwork Charm</h2>
+            <p>$50.00 – $75.00</p>
+
+            <button class="addBtn">
+                Add to Cart
+            </button>
+        </div>
+    </section>
+
+    <script>
+        const addBtns = document.querySelectorAll(".addBtn");
+const count = document.getElementById("count");
+
+let cart = 0;
+
+addBtns.forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        cart++;
+
+        count.innerText = cart;
+
+    });
+
+});
+
+
+
+const darkBtn = document.getElementById("darkBtn");
+
+darkBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+});
+
+
+
+const burger = document.getElementById("burger");
+
+const nav = document.getElementById("nav");
+
+burger.addEventListener("click", () => {
+
+    nav.classList.toggle("active");
+
+});
+
+
+
+const search = document.getElementById("search");
+
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("keyup", () => {
+
+    const value = search.value.toLowerCase();
+
+    cards.forEach(card => {
+
+        const name = card.dataset.name.toLowerCase();
+
+        if(name.includes(value)){
+
+            card.style.display = "block";
+
+        }
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+});
+    </script>
+    
+</body>
+</html>
